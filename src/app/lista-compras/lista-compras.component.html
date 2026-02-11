@@ -1,0 +1,36 @@
+<div class="container">
+    <h1>Lista de Compras</h1>
+    <form #frm="ngForm" class="add-item-form" (ngSubmit)="AdicionarItem()">
+        <input type="text" id="item" name="item" [(ngModel)]="item" placeholder="Digite um item" />
+        <button type="submit">Adicionar</button>
+
+        <button type="button" (click)="limparlista()">Limpar Lista</button>
+    </form>
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Item</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @for ( elemento of lista; track elemento.id ) {
+            <tr>
+                <td>{{ elemento.id }}</td>
+                <td><span [ngClass]=" { 'item-riscado' : elemento.comprado }">{{ elemento.nome }}</span></td>
+                <td><input type="checkbox" (click)="riscarItem(elemento)" [checked]="elemento.comprado"></td>
+            </tr>
+            } @empty {
+            <tr>
+                <td colspan="3">Nenhum item adicionado</td>
+            </tr>
+            }
+            <!--<tr *ngFor="let elemento of lista">
+                <td>{{ elemento.id }}</td>
+                <td>{{ elemento.nome }}</td>
+                <td><input type="checkbox"></td>
+            </tr>-->
+        </tbody>
+    </table>
+</div>
